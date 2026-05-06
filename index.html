@@ -1,0 +1,668 @@
+
+<h2 class="sr-only">Dashboard financiero mejorado de lululemon athletica — análisis completo FY2021 a FY2025 TTM con diagnóstico estratégico y conclusión ejecutiva</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.dash{font-family:var(--font-sans);padding:1rem 0;}
+.header{display:flex;align-items:baseline;gap:10px;margin-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:1rem;}
+.header-title{font-size:18px;font-weight:500;color:var(--color-text-primary);}
+.header-sub{font-size:12px;color:var(--color-text-tertiary);}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem;}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.85rem 1rem;}
+.kpi-label{font-size:10px;color:var(--color-text-tertiary);margin-bottom:4px;letter-spacing:.04em;}
+.kpi-val{font-size:21px;font-weight:500;color:var(--color-text-primary);line-height:1.2;}
+.kpi-sub{font-size:10px;margin-top:3px;}
+.up{color:#27500A;} .down{color:#791F1F;}
+.tab-bar{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.tab{font-size:11px;padding:5px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .15s;}
+.tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500;}
+.section{display:none;}
+.section.visible{display:block;}
+.chart-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px;}
+.chart-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.chart-sub{font-size:10px;color:var(--color-text-tertiary);margin-bottom:.75rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:.65rem;}
+.legend span{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary);}
+.leg-sq{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.leg-line{width:14px;height:2px;flex-shrink:0;}
+.leg-dash{width:14px;height:0;border-top:2px dashed;flex-shrink:0;}
+.sl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:1rem 0 .6rem;}
+/* diagnosis */
+.matrix-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:10px;}
+.matrix-cell{padding:.9rem 1rem;border:0.5px solid var(--color-border-tertiary);}
+.mc-risk-h{background:#FCEBEB;}
+.mc-opp-h{background:#EAF3DE;}
+.mc-risk{background:var(--color-background-primary);}
+.mc-opp{background:var(--color-background-primary);}
+.mc-label{font-size:10px;font-weight:500;margin-bottom:.5rem;letter-spacing:.04em;}
+.mc-label.risk{color:#791F1F;} .mc-label.opp{color:#27500A;}
+.mc-item{display:flex;gap:6px;margin-bottom:6px;align-items:flex-start;}
+.mc-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.mc-dot.risk{background:#E24B4A;} .mc-dot.opp{background:#639922;}
+.mc-text{font-size:11px;color:var(--color-text-primary);line-height:1.4;}
+.mc-text small{display:block;color:var(--color-text-tertiary);font-size:10px;line-height:1.4;margin-top:1px;}
+.impact-bar-wrap{margin-top:.5rem;}
+.impact-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.impact-label{font-size:10px;color:var(--color-text-secondary);width:120px;flex-shrink:0;}
+.impact-bar{height:6px;border-radius:3px;}
+.impact-val{font-size:10px;color:var(--color-text-tertiary);width:30px;text-align:right;}
+/* conclusion */
+.concl-card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px;}
+.concl-item{display:flex;gap:10px;margin-bottom:.85rem;align-items:flex-start;}
+.concl-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;}
+.concl-icon.b{background:#E6F1FB;color:#185FA5;}
+.concl-icon.g{background:#EAF3DE;color:#3B6D11;}
+.concl-icon.r{background:#FCEBEB;color:#A32D2D;}
+.concl-icon.a{background:#FAEEDA;color:#854F0B;}
+.concl-body p{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.concl-body small{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.verdict{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.85rem 1rem;display:flex;gap:10px;align-items:flex-start;}
+.verdict-badge{background:#E6F1FB;color:#0C447C;font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-top:1px;}
+.verdict-text{font-size:11px;color:var(--color-text-secondary);line-height:1.6;}
+</style>
+
+<div class="dash">
+  <div class="header">
+    <span class="header-title">lululemon athletica — Financial Dashboard</span>
+    <span class="header-sub">FY2021 – FY2025 TTM · D1 Business Diagnosis</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <p class="kpi-label">REVENUE FY2025 TTM</p>
+      <p class="kpi-val">$11.1B</p>
+      <p class="kpi-sub up">▲ +76% acumulado desde FY2021</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">MARGEN BRUTO FY2024</p>
+      <p class="kpi-val">59.2%</p>
+      <p class="kpi-sub down">▼ 56.6% en FY2025 TTM (–260 bps)</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">UTILIDAD NETA FY2024</p>
+      <p class="kpi-val">$1,815M</p>
+      <p class="kpi-sub up">▲ +112% vs FY2022 ($855M)</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">EPS DILUIDO FY2024</p>
+      <p class="kpi-val">$14.64</p>
+      <p class="kpi-sub up">▲ vs $6.68 FY2022 (+119%)</p>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('income',this)">Estado de resultados</button>
+    <button class="tab" onclick="showTab('margins',this)">Márgenes</button>
+    <button class="tab" onclick="showTab('costs',this)">Estructura de costos</button>
+    <button class="tab" onclick="showTab('balance',this)">Balance & liquidez</button>
+    <button class="tab" onclick="showTab('ratios',this)">Ratios & por acción</button>
+    <button class="tab" onclick="showTab('diagnosis',this)">Diagnóstico estratégico</button>
+    <button class="tab" onclick="showTab('conclusion',this)">Conclusión ejecutiva</button>
+  </div>
+
+  <!-- INCOME -->
+  <div id="income" class="section visible">
+    <div class="chart-card">
+      <p class="chart-title">Revenue, utilidad bruta, operativa y neta (USD millones)</p>
+      <p class="chart-sub">Barras agrupadas por año — permite comparar escala relativa entre líneas del P&L</p>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#185FA5;"></span>Revenue</span>
+        <span><span class="leg-sq" style="background:#1D9E75;"></span>Utilidad bruta</span>
+        <span><span class="leg-sq" style="background:#BA7517;"></span>Utilidad operativa</span>
+        <span><span class="leg-sq" style="background:#D85A30;"></span>Utilidad neta</span>
+      </div>
+      <div style="position:relative;width:100%;height:270px;">
+        <canvas id="c1" role="img" aria-label="Barras agrupadas de revenue y utilidades lululemon FY2021-FY2025 TTM. Revenue creció de $6,257M a $11,103M. Utilidad neta peak en FY2024 con $1,815M.">Revenue: 6257, 8111, 9619, 10588, 11103. Utilidad neta: 975, 855, 1550, 1815, 1579.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Crecimiento anual de revenue (% YoY)</p>
+      <p class="chart-sub">Desaceleración consistente: de +29.6% en FY2022 a +4.9% en FY2025 TTM — señal de maduración del mercado doméstico</p>
+      <div style="position:relative;width:100%;height:170px;">
+        <canvas id="c2" role="img" aria-label="Crecimiento YoY: FY2022 29.6%, FY2023 18.6%, FY2024 10.1%, FY2025 TTM 4.9%.">Crecimiento decreciente de 29.6% a 4.9%.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARGINS -->
+  <div id="margins" class="section">
+    <div class="chart-card">
+      <p class="chart-title">Evolución de márgenes — FY2021 a FY2025 TTM (%)</p>
+      <p class="chart-sub">El margen bruto (azul) muestra la fortaleza de pricing; la caída en TTM de todos los márgenes revela presiones de expansión internacional</p>
+      <div class="legend">
+        <span><span class="leg-line" style="background:#185FA5;"></span>Margen bruto</span>
+        <span><span class="leg-line" style="background:#1D9E75;"></span>Margen EBITDA</span>
+        <span><span class="leg-line" style="background:#BA7517;"></span>Margen operativo</span>
+        <span><span class="leg-line" style="background:#D85A30;"></span>Margen neto</span>
+      </div>
+      <div style="position:relative;width:100%;height:280px;">
+        <canvas id="c3" role="img" aria-label="Líneas de márgenes FY2021-FY2025 TTM. Margen bruto: 57.7, 55.4, 58.3, 59.2, 56.6%. Margen operativo: 22.1, 21.4, 23, 23.7, 20%.">Cuatro líneas de márgenes mostradas.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Variación absoluta de márgenes vs año anterior (puntos porcentuales)</p>
+      <p class="chart-sub">Positivo = expansión de margen · Negativo = compresión — FY2025 TTM muestra compresión generalizada</p>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#185FA5;"></span>Δ Margen bruto</span>
+        <span><span class="leg-sq" style="background:#BA7517;"></span>Δ Margen operativo</span>
+        <span><span class="leg-sq" style="background:#D85A30;"></span>Δ Margen neto</span>
+      </div>
+      <div style="position:relative;width:100%;height:180px;">
+        <canvas id="c4" role="img" aria-label="Variación de márgenes: FY2025 TTM muestra compresión de -2.6pp en bruto, -3.7pp en operativo, -2.9pp en neto.">Cambio en puntos porcentuales por año.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- COSTS -->
+  <div id="costs" class="section">
+    <div class="chart-card">
+      <p class="chart-title">COGS y SG&A en términos absolutos (USD millones)</p>
+      <p class="chart-sub">Aunque el % sobre revenue es estable, el gasto absoluto crece — COGS +$2,170M y SG&A +$1,842M en 4 años</p>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#D85A30;"></span>COGS (costo de ventas)</span>
+        <span><span class="leg-sq" style="background:#BA7517;"></span>SG&A (gastos op.)</span>
+      </div>
+      <div style="position:relative;width:100%;height:240px;">
+        <canvas id="c5" role="img" aria-label="COGS creció de $2,648M en FY2021 a $4,818M en FY2025 TTM. SG&A de $2,225M a $4,067M.">COGS y SGA en millones por año.</canvas>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <p class="chart-title">COGS como % del revenue</p>
+        <p class="chart-sub">Sube en TTM: señal de presión en costos de manufactura o mix de producto menos rentable</p>
+        <div style="position:relative;width:100%;height:180px;">
+          <canvas id="c6" role="img" aria-label="COGS porcentual: FY2021 42.3%, FY2022 44.6%, FY2023 41.7%, FY2024 40.8%, TTM 43.4%.">COGS % revenue por año.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <p class="chart-title">SG&A como % del revenue</p>
+        <p class="chart-sub">Relativamente estable (~35-36%) — confirma control operativo, con ligero aumento en TTM por expansión internacional</p>
+        <div style="position:relative;width:100%;height:180px;">
+          <canvas id="c7" role="img" aria-label="SGA porcentual: FY2021 35.6%, FY2022 34%, FY2023 35.3%, FY2024 35.5%, TTM 36.6%.">SGA % revenue por año.</canvas>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Análisis vertical — composición del revenue (100% apilado)</p>
+      <p class="chart-sub">Cada barra = 100% del revenue · Muestra cómo se distribuye cada dólar de venta entre costos y utilidades</p>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#D85A30;"></span>COGS</span>
+        <span><span class="leg-sq" style="background:#BA7517;"></span>SG&A</span>
+        <span><span class="leg-sq" style="background:#1D9E75;"></span>Margen operativo (exc. neto)</span>
+        <span><span class="leg-sq" style="background:#185FA5;"></span>Utilidad neta</span>
+      </div>
+      <div style="position:relative;width:100%;height:210px;">
+        <canvas id="c8" role="img" aria-label="Análisis vertical apilado 100% por año mostrando distribución de cada dólar de revenue entre COGS, SGA, margen operativo y utilidad neta.">Composición porcentual del revenue apilada.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- BALANCE -->
+  <div id="balance" class="section">
+    <div class="chart-card">
+      <p class="chart-title">Estructura del balance — activos, pasivos y capital contable (USD millones)</p>
+      <p class="chart-sub">Sin deuda financiera de largo plazo — todo el pasivo no corriente son arrendamientos operativos (tiendas)</p>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#185FA5;"></span>Total activos</span>
+        <span><span class="leg-sq" style="background:#D85A30;"></span>Total pasivos</span>
+        <span><span class="leg-sq" style="background:#1D9E75;"></span>Capital contable</span>
+      </div>
+      <div style="position:relative;width:100%;height:240px;">
+        <canvas id="c9" role="img" aria-label="Activos crecieron de $4,942M FY2021 a $7,603M FY2024. Capital contable de $2,627M a $4,255M. Sin deuda LP financiera.">Balance FY2021-FY2024.</canvas>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <p class="chart-title">Efectivo e inventarios (USD millones)</p>
+        <p class="chart-sub">Posición de efectivo sólida — peak en FY2023 ($2,244M) por generación de FCF. Inventarios controlados vs crecimiento de revenue</p>
+        <div class="legend">
+          <span><span class="leg-sq" style="background:#1D9E75;"></span>Efectivo e inv. CP</span>
+          <span><span class="leg-sq" style="background:#BA7517;"></span>Inventarios</span>
+        </div>
+        <div style="position:relative;width:100%;height:200px;">
+          <canvas id="c10" role="img" aria-label="Efectivo: 1260, 1155, 2244, 1984 millones. Inventarios: 966, 1447, 1324, 1442 millones.">Efectivo e inventarios FY2021-FY2024.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <p class="chart-title">Current ratio (veces)</p>
+        <p class="chart-sub">Consistentemente por encima de 2x — indica que los activos circulantes cubren ampliamente el pasivo de corto plazo</p>
+        <div style="position:relative;width:100%;height:200px;">
+          <canvas id="c11" role="img" aria-label="Current ratio: FY2021 1.86x, FY2022 2.12x, FY2023 2.49x, FY2024 2.16x.">Current ratio por año.</canvas>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Análisis horizontal — variación % año a año en cuentas del balance</p>
+      <p class="chart-sub">Compara velocidad de crecimiento entre activos, pasivos, capital e inventarios — FY2023 muestra el salto más fuerte en capital (+35.7%)</p>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#185FA5;"></span>Total activos</span>
+        <span><span class="leg-sq" style="background:#D85A30;"></span>Total pasivos</span>
+        <span><span class="leg-sq" style="background:#1D9E75;"></span>Capital contable</span>
+        <span><span class="leg-sq" style="background:#BA7517;"></span>Inventarios</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px;">
+        <canvas id="c12" role="img" aria-label="Variaciones YoY balance: capital contable FY2023 creció 35.7%. Inventarios FY2022 subieron 49.8% pero cayeron 8.5% en FY2023.">Análisis horizontal balance agrupado.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- RATIOS -->
+  <div id="ratios" class="section">
+    <div class="chart-card">
+      <p class="chart-title">EPS diluido y FCF por acción (USD)</p>
+      <p class="chart-sub">EPS casi duplicó en 3 años (FY2022 $6.68 → FY2024 $14.64) apoyado por recompra de acciones. FCF por acción muestra volatilidad por capex de expansión</p>
+      <div class="legend">
+        <span><span class="leg-line" style="background:#185FA5;"></span>EPS diluido</span>
+        <span><span class="leg-dash" style="border-color:#1D9E75;"></span>FCF por acción</span>
+      </div>
+      <div style="position:relative;width:100%;height:230px;">
+        <canvas id="c13" role="img" aria-label="EPS diluido: 7.49, 6.68, 12.2, 14.64, 13.26. FCF por acción: 7.63, 2.56, 12.94, 12.78, 7.74.">EPS y FCF por acción FY2021-FY2025 TTM.</canvas>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="chart-card">
+        <p class="chart-title">ROE — retorno sobre capital (%)</p>
+        <p class="chart-sub">Sube de 28.1% en FY2022 a 42.7% en FY2024 — refleja mayor eficiencia al generar utilidades con el capital de accionistas</p>
+        <div style="position:relative;width:100%;height:190px;">
+          <canvas id="c14" role="img" aria-label="ROE: FY2021 37.1%, FY2022 28.1%, FY2023 37.6%, FY2024 42.7%.">ROE FY2021-FY2024.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <p class="chart-title">Free cash flow total (USD millones)</p>
+        <p class="chart-sub">Caída severa en FY2022 ($328M) por inversión en capex. Recuperación a $1,583M en FY2024 confirma modelo de negocio generador de caja</p>
+        <div style="position:relative;width:100%;height:190px;">
+          <canvas id="c15" role="img" aria-label="FCF total: FY2021 $995M, FY2022 $328M, FY2023 $1,644M, FY2024 $1,583M, TTM $922M.">FCF total por año.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGNOSIS -->
+  <div id="diagnosis" class="section">
+    <div class="chart-card">
+      <p class="chart-title">Matriz estratégica — riesgos vs oportunidades</p>
+      <p class="chart-sub">Clasificados por impacto estimado en rentabilidad y probabilidad de materialización a mediano plazo</p>
+      <div class="matrix-wrap">
+        <div class="matrix-cell mc-risk-h">
+          <p class="mc-label risk">⚠ Riesgos identificados</p>
+        </div>
+        <div class="matrix-cell mc-opp-h">
+          <p class="mc-label opp">✦ Oportunidades estratégicas</p>
+        </div>
+        <div class="matrix-cell mc-risk">
+          <div class="mc-item"><span class="mc-dot risk"></span><div class="mc-text">Saturación mercado EE.UU.<small>Américas ~70% del revenue, crecimiento plano en FY2024. Dependencia de un solo mercado maduro.</small></div></div>
+          <div class="mc-item"><span class="mc-dot risk"></span><div class="mc-text">Compresión de márgenes TTM<small>Bruto –260 bps, operativo –370 bps vs FY2024 peak. Costos de expansión presionan rentabilidad.</small></div></div>
+          <div class="mc-item"><span class="mc-dot risk"></span><div class="mc-text">Presión competitiva creciente<small>Alo Yoga, Vuori, Nike/Adidas premium erosionan diferenciación de marca.</small></div></div>
+          <div class="mc-item"><span class="mc-dot risk"></span><div class="mc-text">Riesgo cadena de suministro<small>Alta dependencia de Asia + tensiones EE.UU.–China impactan costo y disponibilidad.</small></div></div>
+        </div>
+        <div class="matrix-cell mc-opp">
+          <div class="mc-item"><span class="mc-dot opp"></span><div class="mc-text">Expansión China (mayor prioridad)<small>2do mercado mundial. Internacional ya crece al doble que Norteamérica en FY2024.</small></div></div>
+          <div class="mc-item"><span class="mc-dot opp"></span><div class="mc-text">Segmento masculino y calzado<small>Subdesarrollado vs potencial. Credibilidad de marca existente — requiere foco.</small></div></div>
+          <div class="mc-item"><span class="mc-dot opp"></span><div class="mc-text">Canal digital (40% revenue)<small>D2C mejora márgenes y genera datos de cliente. Personalización como ventaja.</small></div></div>
+          <div class="mc-item"><span class="mc-dot opp"></span><div class="mc-text">Modelo de membresía recurrente<small>Ingresos predecibles mejorarían múltiplo de valoración y reducen dependencia del ciclo de consumo.</small></div></div>
+        </div>
+      </div>
+      <p class="chart-title" style="margin-top:.5rem;">Impacto estimado en rentabilidad — riesgos vs oportunidades</p>
+      <p class="chart-sub">Escala relativa según magnitud potencial sobre el margen operativo</p>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="c16" role="img" aria-label="Gráfica de radar comparando impacto de riesgos y oportunidades en 5 dimensiones: revenue, márgenes, posición competitiva, diversificación geográfica y predictibilidad de ingresos.">Radar de impacto estratégico.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Prioridad de oportunidades — impacto potencial estimado</p>
+      <p class="chart-sub">Basado en tamaño de mercado, credibilidad de marca y velocidad de captura de valor</p>
+      <div style="position:relative;width:100%;height:190px;">
+        <canvas id="c17" role="img" aria-label="Barras horizontales de oportunidades: China expansión 90, Segmento masculino y calzado 75, Canal digital 65, Membresía 50.">Oportunidades por impacto estimado.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div id="conclusion" class="section">
+    <div class="concl-card">
+      <p class="chart-title" style="margin-bottom:.85rem;">Hallazgos clave del análisis</p>
+      <div class="concl-item">
+        <div class="concl-icon b"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+        <div class="concl-body">
+          <p>Fundamentos financieros sólidos, pero en punto de inflexión</p>
+          <small>lululemon creció revenue 76% en 4 años con márgenes brutos del 59% — excepcionales para retail. Sin embargo, la desaceleración a +4.9% TTM y la compresión de márgenes operativos (23.7% → 19.9%) marcan un quiebre de tendencia que la administración debe gestionar activamente.</small>
+        </div>
+      </div>
+      <div class="concl-item">
+        <div class="concl-icon g"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+        <div class="concl-body">
+          <p>La expansión internacional es la apuesta central — y ya está funcionando</p>
+          <small>Los mercados internacionales crecen al doble que Norteamérica. La inversión en China, Europa y México explica parte de la compresión de márgenes en TTM. Si el retorno sobre capital invertido en estos mercados replica el de EE.UU., el valor generado a largo plazo justifica el costo a corto plazo.</small>
+        </div>
+      </div>
+      <div class="concl-item">
+        <div class="concl-icon r"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+        <div class="concl-body">
+          <p>El riesgo más urgente no es la competencia — es la concentración geográfica</p>
+          <small>Con el 65-70% del revenue en un solo mercado que ya muestra señales de saturación, cualquier shock macroeconómico en EE.UU. (recesión, cambio de preferencias de consumo) impacta directamente la totalidad del negocio. La diversificación geográfica es tanto una oportunidad como una necesidad defensiva.</small>
+        </div>
+      </div>
+      <div class="concl-item" style="margin-bottom:0;">
+        <div class="concl-icon a"><i class="ti ti-cash" aria-hidden="true"></i></div>
+        <div class="concl-body">
+          <p>Balance limpio y generación de caja son ventajas competitivas subestimadas</p>
+          <small>Cero deuda financiera LP, $1,984M en efectivo y FCF de $1,583M en FY2024 dan a lululemon flexibilidad que marcas comparables no tienen. Puede invertir en expansión, recomprar acciones y absorber shocks simultáneamente — una posición envidiable en el entorno macroeconómico actual.</small>
+        </div>
+      </div>
+    </div>
+    <div class="verdict">
+      <span class="verdict-badge">Veredicto</span>
+      <p class="verdict-text">lululemon es una empresa financieramente muy sana, con un modelo de negocio probado y ventajas competitivas reales (comunidad, pricing power, canal D2C). Los datos apuntan a que está en transición de empresa de alto crecimiento doméstico a empresa de crecimiento internacional diversificado. La clave del éxito en los próximos 3-5 años será ejecutar la expansión internacional sin destruir los márgenes que la distinguen del resto del sector.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showTab(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  el.classList.add('active');
+}
+
+const yrs5=['FY2021','FY2022','FY2023','FY2024','FY2025 TTM'];
+const yrs4=['FY2021','FY2022','FY2023','FY2024'];
+const BLUE='#185FA5',GREEN='#1D9E75',AMBER='#BA7517',CORAL='#D85A30',LGREEN='#639922';
+
+function baseOpts(cb){
+  return {
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:cb||undefined}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false}}
+    }
+  };
+}
+function pctOpts(cb){
+  const o=baseOpts(cb);
+  o.scales.y.ticks.callback=v=>v+'%';
+  return o;
+}
+function moneyOpts(){
+  const o=baseOpts();
+  o.plugins.tooltip.callbacks.label=ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M';
+  o.scales.y.ticks.callback=v=>'$'+v.toLocaleString();
+  return o;
+}
+
+// c1 income grouped
+new Chart(document.getElementById('c1'),{
+  type:'bar',
+  data:{labels:yrs5,datasets:[
+    {label:'Revenue',data:[6257,8111,9619,10588,11103],backgroundColor:BLUE},
+    {label:'Utilidad bruta',data:[3609,4493,5609,6271,6285],backgroundColor:GREEN},
+    {label:'Utilidad operativa',data:[1384,1736,2212,2509,2218],backgroundColor:AMBER},
+    {label:'Utilidad neta',data:[975,855,1550,1815,1579],backgroundColor:CORAL}
+  ]},
+  options:{...moneyOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()+'M'}}}}
+});
+
+// c2 growth
+new Chart(document.getElementById('c2'),{
+  type:'bar',
+  data:{labels:['FY2022','FY2023','FY2024','FY2025 TTM'],datasets:[
+    {label:'Crecimiento YoY',data:[29.6,18.6,10.1,4.9],backgroundColor:[BLUE,BLUE,AMBER,CORAL],borderRadius:3}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},max:35}
+    }
+  }
+});
+
+// c3 margins line
+new Chart(document.getElementById('c3'),{
+  type:'line',
+  data:{labels:yrs5,datasets:[
+    {label:'Margen bruto',data:[57.7,55.4,58.3,59.2,56.6],borderColor:BLUE,backgroundColor:'rgba(24,95,165,0.06)',fill:true,tension:.35,pointRadius:4,pointBackgroundColor:BLUE},
+    {label:'Margen EBITDA',data:[23.2,22.4,24.2,24.9,21.3],borderColor:GREEN,fill:false,tension:.35,pointRadius:4,pointBackgroundColor:GREEN},
+    {label:'Margen operativo',data:[22.1,21.4,23.0,23.7,20.0],borderColor:AMBER,fill:false,tension:.35,pointRadius:4,pointBackgroundColor:AMBER,borderDash:[5,3]},
+    {label:'Margen neto',data:[15.6,10.5,16.1,17.1,14.2],borderColor:CORAL,fill:false,tension:.35,pointRadius:4,pointBackgroundColor:CORAL,borderDash:[2,3]}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:5,max:65}
+    }
+  }
+});
+
+// c4 margin delta
+new Chart(document.getElementById('c4'),{
+  type:'bar',
+  data:{
+    labels:['FY2022','FY2023','FY2024','FY2025 TTM'],
+    datasets:[
+      {label:'Δ Margen bruto (pp)',data:[-2.3,2.9,0.9,-2.6],backgroundColor:['#D85A30','#1D9E75','#1D9E75','#D85A30'],borderRadius:3},
+      {label:'Δ Margen operativo (pp)',data:[-0.7,1.6,0.7,-3.7],backgroundColor:['rgba(186,117,23,.7)','rgba(186,117,23,.7)','rgba(186,117,23,.7)','rgba(186,117,23,.7)'],type:'line',pointRadius:4,borderColor:AMBER,fill:false},
+      {label:'Δ Margen neto (pp)',data:[-5.1,5.6,1.0,-2.9],type:'line',pointRadius:4,borderColor:CORAL,fill:false,borderDash:[3,2]}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+' pp'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+' pp'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false}}
+    }
+  }
+});
+
+// c5 COGS SGA absolute
+new Chart(document.getElementById('c5'),{
+  type:'bar',
+  data:{labels:yrs5,datasets:[
+    {label:'COGS',data:[2648,3618,4010,4317,4818],backgroundColor:CORAL},
+    {label:'SG&A',data:[2225,2757,3397,3762,4067],backgroundColor:AMBER}
+  ]},
+  options:{...moneyOpts()}
+});
+
+// c6 COGS pct
+new Chart(document.getElementById('c6'),{
+  type:'bar',
+  data:{labels:yrs5,datasets:[{label:'COGS % revenue',data:[42.3,44.6,41.7,40.8,43.4],backgroundColor:[BLUE,CORAL,GREEN,GREEN,CORAL],borderRadius:3}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' COGS: '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{ticks:{font:{size:9},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:38,max:47}
+    }
+  }
+});
+
+// c7 SGA pct
+new Chart(document.getElementById('c7'),{
+  type:'bar',
+  data:{labels:yrs5,datasets:[{label:'SG&A % revenue',data:[35.6,34.0,35.3,35.5,36.6],backgroundColor:[AMBER,GREEN,AMBER,AMBER,CORAL],borderRadius:3}]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' SG&A: '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{ticks:{font:{size:9},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:31,max:39}
+    }
+  }
+});
+
+// c8 vertical analysis stacked
+new Chart(document.getElementById('c8'),{
+  type:'bar',
+  data:{labels:yrs5,datasets:[
+    {label:'COGS',data:[42.3,44.6,41.7,40.8,43.4],backgroundColor:CORAL},
+    {label:'SG&A',data:[35.6,34.0,35.3,35.5,36.6],backgroundColor:AMBER},
+    {label:'Margen op. exc. neto',data:[6.5,10.9,13.9,6.6,5.8],backgroundColor:GREEN},
+    {label:'Utilidad neta',data:[15.6,10.5,9.1,17.1,14.2],backgroundColor:BLUE}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{stacked:true,ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{stacked:true,ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},max:100}
+    }
+  }
+});
+
+// c9 balance
+new Chart(document.getElementById('c9'),{
+  type:'bar',
+  data:{labels:yrs4,datasets:[
+    {label:'Total activos',data:[4942,5607,7092,7603],backgroundColor:BLUE},
+    {label:'Total pasivos',data:[2315,2568,2967,3348],backgroundColor:CORAL},
+    {label:'Capital contable',data:[2627,3039,4125,4255],backgroundColor:GREEN}
+  ]},
+  options:{...moneyOpts()}
+});
+
+// c10 liquidez
+new Chart(document.getElementById('c10'),{
+  type:'bar',
+  data:{labels:yrs4,datasets:[
+    {label:'Efectivo e inv. CP',data:[1260,1155,2244,1984],backgroundColor:GREEN},
+    {label:'Inventarios',data:[966,1447,1324,1442],backgroundColor:AMBER}
+  ]},
+  options:{...moneyOpts()}
+});
+
+// c11 current ratio
+new Chart(document.getElementById('c11'),{
+  type:'line',
+  data:{labels:yrs4,datasets:[
+    {label:'Current ratio',data:[1.86,2.12,2.49,2.16],borderColor:BLUE,backgroundColor:'rgba(24,95,165,0.07)',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:BLUE}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' Current ratio: '+ctx.parsed.y.toFixed(2)+'x'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'x'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:1.5,max:2.7}
+    }
+  }
+});
+
+// c12 horizontal balance
+new Chart(document.getElementById('c12'),{
+  type:'bar',
+  data:{
+    labels:['FY22 vs FY21','FY23 vs FY22','FY24 vs FY23'],
+    datasets:[
+      {label:'Total activos',data:[13.5,26.5,7.2],backgroundColor:BLUE},
+      {label:'Total pasivos',data:[10.9,15.5,12.8],backgroundColor:CORAL},
+      {label:'Capital contable',data:[15.7,35.7,3.2],backgroundColor:GREEN},
+      {label:'Inventarios',data:[49.8,-8.5,8.9],backgroundColor:AMBER}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false}}
+    }
+  }
+});
+
+// c13 EPS FCF per share
+new Chart(document.getElementById('c13'),{
+  type:'line',
+  data:{labels:yrs5,datasets:[
+    {label:'EPS diluido',data:[7.49,6.68,12.2,14.64,13.26],borderColor:BLUE,backgroundColor:'rgba(24,95,165,0.07)',fill:true,tension:.35,pointRadius:5,pointBackgroundColor:BLUE},
+    {label:'FCF por acción',data:[7.63,2.56,12.94,12.78,7.74],borderColor:GREEN,fill:false,tension:.35,pointRadius:5,pointBackgroundColor:GREEN,borderDash:[5,3]}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': $'+ctx.parsed.y.toFixed(2)}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>'$'+v},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:0}
+    }
+  }
+});
+
+// c14 ROE
+new Chart(document.getElementById('c14'),{
+  type:'bar',
+  data:{labels:yrs4,datasets:[
+    {label:'ROE',data:[37.1,28.1,37.6,42.7],backgroundColor:[BLUE,CORAL,GREEN,GREEN],borderRadius:3}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' ROE: '+ctx.parsed.y.toFixed(1)+'%'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:0,max:50}
+    }
+  }
+});
+
+// c15 FCF total
+new Chart(document.getElementById('c15'),{
+  type:'bar',
+  data:{labels:yrs5,datasets:[
+    {label:'Free cash flow',data:[995,328,1644,1583,922],backgroundColor:[GREEN,CORAL,GREEN,GREEN,AMBER],borderRadius:3}
+  ]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' FCF: $'+ctx.parsed.y.toLocaleString()+'M'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',autoSkip:false},grid:{display:false},border:{display:false}},
+      y:{ticks:{font:{size:10},color:'#888780',callback:v=>'$'+v.toLocaleString()+'M'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},min:0}
+    }
+  }
+});
+
+// c16 radar diagnosis
+new Chart(document.getElementById('c16'),{
+  type:'radar',
+  data:{
+    labels:['Impacto en revenue','Presión en márgenes','Posición competitiva','Diversificación geo.','Predictibilidad ingresos'],
+    datasets:[
+      {label:'Riesgos (exposición)',data:[70,85,65,90,60],borderColor:CORAL,backgroundColor:'rgba(216,90,48,0.12)',pointBackgroundColor:CORAL,pointRadius:4},
+      {label:'Oportunidades (potencial)',data:[80,50,75,85,70],borderColor:GREEN,backgroundColor:'rgba(29,158,117,0.12)',pointBackgroundColor:GREEN,pointRadius:4}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.parsed.r+'/100'}}},
+    scales:{r:{ticks:{font:{size:9},color:'#888780',stepSize:20,backdropColor:'transparent'},grid:{color:'rgba(136,135,128,0.15)'},pointLabels:{font:{size:10},color:'var(--color-text-secondary)'},min:0,max:100}}
+  }
+});
+
+// c17 opportunity priority horizontal
+new Chart(document.getElementById('c17'),{
+  type:'bar',
+  data:{
+    labels:['Expansión China','Seg. masculino & calzado','Canal digital D2C','Modelo de membresía'],
+    datasets:[{
+      label:'Impacto potencial estimado',
+      data:[90,75,65,50],
+      backgroundColor:[GREEN,BLUE,AMBER,LGREEN],
+      borderRadius:4
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' Impacto: '+ctx.parsed.x+'/100'}}},
+    scales:{
+      x:{ticks:{font:{size:10},color:'#888780',callback:v=>v+'/100'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false},max:100},
+      y:{ticks:{font:{size:10},color:'#888780'},grid:{display:false},border:{display:false}}
+    }
+  }
+});
+</script>
